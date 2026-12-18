@@ -4190,5 +4190,50 @@ root.querySelectorAll('[data-lk]').forEach(t=>{const k=t.dataset.lk,v=t.textCont
 ['worldGroup','kvlWorldGroup'].forEach(id=>{const g=document.getElementById(id);if(g){new MutationObserver(()=>sync(g)).observe(g,{childList:true});sync(g)}});
 })();
 </script>
+<!-- ===== MOBILE LAYOUT v8 ===== -->
+<style>
+.es-dock{display:none}
+@media (max-width:1023px){
+body.h-screen{height:100vh;height:100dvh}
+/* one heading only: logo + "Electrical Studio" in the top bar; per-practical brand blocks removed */
+header>div:first-child{display:none!important}
+header{padding:4px 8px!important;flex-wrap:nowrap!important;justify-content:flex-start!important}
+header>div:last-child{width:100%}
+#experimentNav{flex-wrap:nowrap!important;gap:8px!important;padding:6px 10px!important;padding-top:max(6px,env(safe-area-inset-top))!important}
+#experimentNav>div:first-child{flex:0 0 auto}
+#experimentNav>div:first-child>div>div:last-child{display:none}
+#experimentNav>div:first-child .font-extrabold{font-size:14px}
+#experimentNav>div:last-child{flex:1 1 auto;justify-content:flex-end;min-width:0}
+#experimentNav button{min-height:34px!important;padding-inline:12px!important}
+#experimentNav button[title^="Mechanical"]{display:none}
+nav.lg\:hidden{padding-block:4px}nav.lg\:hidden button{min-height:36px;font-size:12px}
+#kvlConnectionBadge{white-space:nowrap}
+#pnApp>div.shrink-0,#kvlApp>div.shrink-0{padding:4px 8px!important}
+/* bench-level controls: zoom top-left, mini diagram top-right, hints/inspector as bottom sheet */
+.es-zoom{top:8px!important;left:8px!important;right:auto!important;bottom:auto!important;flex-direction:row!important}
+.es-zoom button{width:36px!important;height:36px!important}
+#toolHintPill,#kvlToolHintPill{top:auto!important;bottom:12px!important;max-width:94%}
+#selInspector,#kvlSelInspector{left:8px!important;right:8px!important;bottom:8px!important;transform:none!important;max-width:none!important;gap:8px!important;padding:8px 10px!important}
+.es-dock{display:block;position:absolute;top:8px;right:8px;z-index:25;width:140px;border-radius:14px;background:rgba(43,13,18,.95);border:1px solid #fc9e42;box-shadow:0 10px 26px rgba(0,0,0,.55);overflow:hidden;transition:width .3s cubic-bezier(.22,1,.36,1)}
+.es-dock.open{width:min(94vw,460px)}
+.es-dock>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 9px;min-height:28px;font:800 11px Inter,sans-serif;color:#ffd38b;background:#3b1218;white-space:nowrap}
+.es-dock svg{display:block;width:100%;height:auto;max-height:50vh;background:#2b0d12}
+}
+</style>
+<script>
+(()=>{const mq=matchMedia('(max-width:1023px)'),$=id=>document.getElementById(id);
+const relabel=()=>['navPn','navKvl'].forEach(id=>{const b=$(id);if(!b)return;b.dataset.full=b.dataset.full||b.textContent.trim();b.textContent=mq.matches?b.dataset.full.replace(/Practical\s*(\d+)\s*·\s*(\w+).*/,'$1 · $2'):b.dataset.full});
+relabel();mq.addEventListener('change',relabel);
+[['benchSvg','schematicSvg','btnZoomIn'],['kvlBenchSvg','kvlSchematicSvg','kvlZoomIn']].forEach(([b,s,z])=>{
+const bs=$(b),ss=$(s),zi=$(z);if(!bs||!ss)return;if(zi)zi.parentElement.classList.add('es-zoom');
+const host=bs.parentElement;if(getComputedStyle(host).position==='static')host.style.position='relative';
+const d=document.createElement('div');d.className='es-dock';d.innerHTML='<button type="button"><span>⚡ Circuit diagram</span><span>⤢</span></button><svg></svg>';host.appendChild(d);
+const out=d.querySelector('svg');let q=0;const copy=()=>{q=0;out.setAttribute('viewBox',ss.getAttribute('viewBox')||'0 0 365 226');out.innerHTML=ss.innerHTML};
+new MutationObserver(()=>{if(!q)q=requestAnimationFrame(copy)}).observe(ss,{childList:true,subtree:true,attributes:true,characterData:true});copy();
+d.firstElementChild.onclick=()=>d.classList.toggle('open')});
+const fit=()=>{if(!mq.matches)return;const pn=$('pnApp')&&!$('pnApp').classList.contains('hidden');const f=$(pn?'btnZoomFit':'kvlZoomFit');f&&f.click()};
+setTimeout(fit,600);addEventListener('orientationchange',()=>setTimeout(fit,400));['navPn','navKvl'].forEach(id=>{const b=$(id);b&&b.addEventListener('click',()=>setTimeout(fit,400))});
+})();
+</script>
 </body>
 </html>
