@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Electrical Studio — Practical Labs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -249,6 +249,113 @@
     ::-webkit-scrollbar-thumb { background: #7a2933; }
     ::-webkit-scrollbar-thumb:hover { background: #fc9e42; }
   </style>
+<style>
+
+  /* ================================================================
+     MOBILE REBUILD — one global title, full-width workbench, live panel
+     ================================================================ */
+  @media (max-width: 767px) {
+    html, body { width:100%; height:100%; height:100dvh; overflow:hidden; }
+    body { min-height:0; }
+    #experimentNav {
+      min-height:54px; padding:6px 8px; gap:6px; align-items:center;
+    }
+    #experimentNav .es-logo { width:27px; height:27px; }
+    #experimentNav > div:first-child > div > div:last-child { display:none; }
+    #experimentNav > div:first-child > div > div:first-child { font-size:13px; white-space:nowrap; }
+    #experimentNav > div:last-child { flex:1 1 auto; min-width:0; justify-content:flex-end; }
+    #experimentNav button { flex:1 1 0; min-width:0; padding:8px 5px; font-size:9px; line-height:1.15; white-space:normal; }
+
+    /* Remove the repeated Electrical Studio masthead inside each practical. */
+    #pnApp > header > div:first-child,
+    #kvlApp > header > div:first-child { display:none !important; }
+    #pnApp > header, #kvlApp > header {
+      flex:0 0 auto; min-height:0; padding:5px 7px; gap:5px;
+      display:block; overflow-x:auto; overflow-y:hidden; white-space:nowrap;
+      scrollbar-width:none;
+    }
+    #pnApp > header::-webkit-scrollbar, #kvlApp > header::-webkit-scrollbar { display:none; }
+    #pnApp > header > div:last-child, #kvlApp > header > div:last-child {
+      display:flex; flex-wrap:nowrap; width:max-content; min-width:100%; gap:5px;
+    }
+    #pnApp > header button, #kvlApp > header button {
+      min-height:36px; padding:7px 9px; font-size:10px; flex:0 0 auto;
+    }
+    #pnApp > div:nth-of-type(1), #kvlApp > div:nth-of-type(1) {
+      flex:0 0 auto; min-height:43px; max-height:49px; padding:4px 6px;
+      display:flex; flex-wrap:nowrap; align-items:center; justify-content:flex-start;
+      overflow-x:auto; overflow-y:hidden; white-space:nowrap; gap:5px;
+      scrollbar-width:none;
+    }
+    #pnApp > div:nth-of-type(1)::-webkit-scrollbar, #kvlApp > div:nth-of-type(1)::-webkit-scrollbar { display:none; }
+    #pnApp > div:nth-of-type(1) > div:first-child, #kvlApp > div:nth-of-type(1) > div:first-child {
+      display:flex; flex-wrap:nowrap; width:max-content; min-width:max-content; gap:5px;
+    }
+    #pnApp > div:nth-of-type(1) button, #kvlApp > div:nth-of-type(1) button {
+      min-height:34px; padding:6px 9px; font-size:10px; flex:0 0 auto;
+    }
+    #kvlConnectionBadge { display:none; }
+
+    /* Keep the workbench as the dominant upper pane and show the live diagram below it. */
+    #pnApp > main, #kvlApp > main {
+      display:flex !important; flex-direction:column !important; flex:1 1 auto;
+      min-height:0; overflow:hidden;
+    }
+    #workbenchSection, #kvlWorkbenchSection {
+      display:flex !important; flex:0 0 57%; width:100%; min-width:0; min-height:0;
+      border:0; border-bottom:1px solid #7a2933; overflow:hidden;
+    }
+    #sidebarSection, #kvlSidebarSection {
+      display:flex !important; flex:1 1 43%; width:100% !important; max-width:none;
+      min-width:0; min-height:0; max-height:none; border-left:0;
+      border-top:1px solid #7a2933; overflow:hidden;
+    }
+    #benchSvg, #kvlBenchSvg { width:100%; height:100%; min-height:0; display:block; touch-action:none; }
+    #sidebarSection > div, #kvlSidebarSection > div { min-height:0; }
+    #panelDiagram, #panelGraph, #kvlPanelDiagram, #kvlPanelSolution {
+      min-height:0; overflow:auto; overscroll-behavior:contain;
+    }
+    #panelDiagram { padding:7px !important; gap:7px !important; }
+    #panelDiagram > div { padding:8px !important; }
+    #kvlPanelDiagram, #kvlPanelSolution { padding:7px !important; }
+    #sidebarSection > div:first-child, #kvlSidebarSection > div:first-child {
+      flex:0 0 auto; padding:4px; gap:4px;
+    }
+    #sidebarSection > div:first-child button, #kvlSidebarSection > div:first-child button {
+      min-height:34px; padding:6px 4px; font-size:10px;
+    }
+
+    /* Make SVG connection points realistically tappable on a phone. */
+    #worldGroup .hole-target { pointer-events:all; r:11px; }
+    #kvlWorldGroup .kvl-hole-target circle:first-child { r:13px; }
+    #worldGroup .dc-terminal, #kvlWorldGroup .kvl-target { cursor:pointer; }
+
+    /* Short status prompts stay inside their pane rather than covering controls. */
+    #diagBanner, #kvlDiagBanner { min-height:29px; padding:4px 7px; font-size:10px; }
+    #toolHintPill, #kvlToolHintPill { top:34px; max-width:94%; white-space:normal; text-align:center; font-size:10px; padding:6px 9px; }
+    #selInspector, #kvlSelInspector { bottom:5px; max-width:96%; gap:5px; padding:7px; }
+    #btnZoomIn, #btnZoomOut, #btnZoomFit, #btnZoomTouch,
+    #kvlZoomIn, #kvlZoomOut, #kvlZoomFit, #kvlZoomTouch {
+      width:38px; height:38px; min-height:38px;
+    }
+    #experimentNav + #pnApp, #experimentNav + #pnApp + #kvlApp { min-height:0; }
+
+    /* Bottom navigation is a compact panel selector, not a replacement for the bench. */
+    #pnApp > nav, #kvlApp > nav {
+      flex:0 0 auto; min-height:43px; padding:4px 6px; gap:5px;
+      padding-bottom:calc(4px + env(safe-area-inset-bottom));
+    }
+    #pnApp > nav button, #kvlApp > nav button { min-height:35px; padding:6px 3px; font-size:10px; }
+  }
+  @media (max-width: 390px) {
+    #experimentNav button { font-size:8px; padding-inline:3px; }
+    #workbenchSection, #kvlWorkbenchSection { flex-basis:55%; }
+    #sidebarSection, #kvlSidebarSection { flex-basis:45%; }
+    #pnApp > header button, #kvlApp > header button,
+    #pnApp > div:nth-of-type(1) button, #kvlApp > div:nth-of-type(1) button { padding-inline:7px; }
+  }
+
+</style>
 </head>
 <body class="h-screen w-screen flex flex-col overflow-hidden">
 
@@ -2957,25 +3064,12 @@ svg.addEventListener('click',e=>{if(Date.now()-last<450){e.stopPropagation();e.p
         state.mobileView = view;
         const bench = document.getElementById('workbenchSection');
         const side = document.getElementById('sidebarSection');
-        const isDesktop = window.innerWidth >= 1024;
-
-        if (isDesktop) {
-          bench.classList.remove('hidden');
-          side.classList.remove('hidden');
-          side.classList.add('flex');
-        } else {
-          if (view === 'workbench') {
-            bench.classList.remove('hidden');
-            side.classList.add('hidden');
-            side.classList.remove('flex');
-          } else {
-            bench.classList.add('hidden');
-            side.classList.remove('hidden');
-            side.classList.add('flex');
-            setSidebarTab(view === 'diagram' ? 'diagram' : 'graph');
-          }
-        }
-
+        // On phones, keep the interactive bench and its live circuit/graph visible
+        // together. Bottom navigation changes the information panel, not the bench.
+        bench.classList.remove('hidden');
+        side.classList.remove('hidden');
+        side.classList.add('flex');
+        if (view === 'diagram' || view === 'graph') setSidebarTab(view);
         document.querySelectorAll('.mob-nav-btn').forEach(b => {
           const active = b.dataset.mob === view;
           b.className = active
@@ -3577,7 +3671,7 @@ svg.addEventListener('click',e=>{if(Date.now()-last<450){e.stopPropagation();e.p
       #liveCaptureCard { padding: 7px !important; overflow-y: auto; }
       #liveCaptureCard h2 { font-size: 10px; }
       #liveCapturePreview { max-width: 145px; font-size: 9px; text-align: right; }
-      #liveCaptureCard > div:nth-of-type(2) { gap: 5px; }
+      #liveCaptureCard > div:nth-of-type(1) { gap: 5px; }
       #liveCaptureCard button { font-size: 9px; padding: 6px 7px; }
       #manualReadingRow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
       #manualReadingRow > * { min-width: 0; width: 100%; }
@@ -4055,7 +4149,7 @@ const up=e=>{if(!pts.has(e.pointerId))return;const was=pts.size;pts.delete(e.poi
 svg.addEventListener('click',e=>{if(Date.now()-last<450){e.stopPropagation();e.preventDefault()}},true)}
     function setupPanZoom(){const svg=$('kvlBenchSvg');installPinch(svg,kvl.view,.32,9,()=>$('kvlWorldGroup'),renderWorkbench);let pan=false,sx=0,sy=0,ox=0,oy=0;svg.addEventListener('pointerdown',e=>{if(e.target!==svg)return;pan=true;sx=e.clientX;sy=e.clientY;ox=kvl.view.x;oy=kvl.view.y;});window.addEventListener('pointermove',e=>{if(!pan)return;kvl.view.x=ox+(e.clientX-sx);kvl.view.y=oy+(e.clientY-sy);$('kvlWorldGroup').setAttribute('transform',`translate(${kvl.view.x},${kvl.view.y}) scale(${kvl.view.scale})`);});window.addEventListener('pointerup',()=>pan=false);svg.addEventListener('wheel',e=>{e.preventDefault();kvl.view.scale=Math.max(.32,Math.min(9,kvl.view.scale*(e.deltaY<0?1.08:.92)));renderWorkbench();},{passive:false});$('kvlZoomIn').onclick=()=>{kvl.view.scale=Math.min(9,kvl.view.scale*1.15);renderWorkbench();};$('kvlZoomOut').onclick=()=>{kvl.view.scale=Math.max(.32,kvl.view.scale*.85);renderWorkbench();};$('kvlZoomFit').onclick=fitWorkbench;$('kvlZoomTouch').onclick=()=>{const bb=kvl.breadboards[0];if(!bb)return;const c=svg.getScreenCTM(),a=c?c.a:1,r=svg.getBoundingClientRect(),s=Math.min(9,36/(BB_COL_GAP*a));kvl.view.scale=s;kvl.view.x=14/a-(bb.x+BB_COL_START-12)*s;kvl.view.y=r.height*.28/a-(bb.y+120)*s;renderWorkbench();};}
     function setPanel(which){const diag=which==='diagram';$('kvlPanelDiagram').classList.toggle('hidden',!diag);$('kvlPanelSolution').classList.toggle('hidden',diag);$('kvlTabDiagram').className=diag?'flex-1 py-2 rounded-xl text-xs font-extrabold transition bg-[#fc9e42] text-[#2b0d12]':'flex-1 py-2 rounded-xl text-xs font-extrabold transition bg-[#3b1218] text-[#d9c3b8]';$('kvlTabSolution').className=!diag?'flex-1 py-2 rounded-xl text-xs font-extrabold transition bg-[#fc9e42] text-[#2b0d12]':'flex-1 py-2 rounded-xl text-xs font-extrabold transition bg-[#3b1218] text-[#d9c3b8]';}
-    function applyMobile(view){kvl.mobileView=view;const bench=$('kvlWorkbenchSection'),side=$('kvlSidebarSection'),desktop=window.innerWidth>=1024;if(desktop){bench.classList.remove('hidden');side.classList.remove('hidden');side.classList.add('flex');}else if(view==='workbench'){bench.classList.remove('hidden');side.classList.add('hidden');side.classList.remove('flex');}else{bench.classList.add('hidden');side.classList.remove('hidden');side.classList.add('flex');setPanel(view==='diagram'?'diagram':'solution');}document.querySelectorAll('.kvl-mob-btn').forEach(b=>b.className=`kvl-mob-btn py-2 rounded-xl text-xs font-extrabold ${b.dataset.kvlMob===view?'bg-[#fc9e42] text-[#2b0d12]':'bg-[#2b0d12] text-[#d9c3b8]'}`);}
+    function applyMobile(view){kvl.mobileView=view;const bench=$('kvlWorkbenchSection'),side=$('kvlSidebarSection');bench.classList.remove('hidden');side.classList.remove('hidden');side.classList.add('flex');if(view==='diagram'||view==='solution')setPanel(view);document.querySelectorAll('.kvl-mob-btn').forEach(b=>b.className=`kvl-mob-btn py-2 rounded-xl text-xs font-extrabold ${b.dataset.kvlMob===view?'bg-[#fc9e42] text-[#2b0d12]':'bg-[#2b0d12] text-[#d9c3b8]'}`);}
     function removeSelected(){if(!kvl.selectedId)return;pushUndo();invalidateMeasurements();const id=kvl.selectedId;kvl.wires=kvl.wires.filter(w=>w.id!==id);kvl.components=kvl.components.filter(c=>c.id!==id);if(kvl.traceWireId===id)kvl.traceWireId=null;kvl.selectedId=null;kvl.supplies.forEach(s=>s.on=false);updateInspector();refresh();toast('Selected item removed.');}
     function resetVerification(){kvl.wasComplete=false;kvl.wasMeterOK=false;kvl.wasLoop1Ready=false;kvl.wasLoop2Ready=false;kvl.traceWireId=null;kvl.suppressBenchFlow=false;kvl.flowWireIds=new Set();kvl.activeLoopRoles=new Set();clearTimeout(kvl.successTimer);const pop=$('kvlSuccessPopup');pop.classList.add('hidden');pop.classList.remove('knee-popup-anim');}
     function clearWiring(){pushUndo();invalidateMeasurements();kvl.wires=[];kvl.dmms.forEach(d=>{d.redTarget=null;d.blackTarget=null;});kvl.supplies.forEach(s=>s.on=false);kvl.selectedId=null;kvl.pendingStart=null;kvl.pendingProbe=null;kvl.tool='select';resetVerification();refresh();toast('Wiring cleared. Resistors remain in place so you can rebuild the connections.');}
@@ -4188,51 +4282,6 @@ if(!dial&&Math.floor(Math.abs(a-from)/27)!==r.tk){r.tk=Math.floor(Math.abs(a-fro
 if(p<1)r.raf=requestAnimationFrame(run);else{r.a=to;r.tk=0}};r.raf=requestAnimationFrame(run)});
 root.querySelectorAll('[data-lk]').forEach(t=>{const k=t.dataset.lk,v=t.textContent;if(lcd.has(k)&&lcd.get(k)!==v)t.classList.add('lcd-flash');lcd.set(k,v)})}
 ['worldGroup','kvlWorldGroup'].forEach(id=>{const g=document.getElementById(id);if(g){new MutationObserver(()=>sync(g)).observe(g,{childList:true});sync(g)}});
-})();
-</script>
-<!-- ===== MOBILE LAYOUT v8 ===== -->
-<style>
-.es-dock{display:none}
-@media (max-width:1023px){
-body.h-screen{height:100vh;height:100dvh}
-/* one heading only: logo + "Electrical Studio" in the top bar; per-practical brand blocks removed */
-header>div:first-child{display:none!important}
-header{padding:4px 8px!important;flex-wrap:nowrap!important;justify-content:flex-start!important}
-header>div:last-child{width:100%}
-#experimentNav{flex-wrap:nowrap!important;gap:8px!important;padding:6px 10px!important;padding-top:max(6px,env(safe-area-inset-top))!important}
-#experimentNav>div:first-child{flex:0 0 auto}
-#experimentNav>div:first-child>div>div:last-child{display:none}
-#experimentNav>div:first-child .font-extrabold{font-size:14px}
-#experimentNav>div:last-child{flex:1 1 auto;justify-content:flex-end;min-width:0}
-#experimentNav button{min-height:34px!important;padding-inline:12px!important}
-#experimentNav button[title^="Mechanical"]{display:none}
-nav.lg\:hidden{padding-block:4px}nav.lg\:hidden button{min-height:36px;font-size:12px}
-#kvlConnectionBadge{white-space:nowrap}
-#pnApp>div.shrink-0,#kvlApp>div.shrink-0{padding:4px 8px!important}
-/* bench-level controls: zoom top-left, mini diagram top-right, hints/inspector as bottom sheet */
-.es-zoom{top:8px!important;left:8px!important;right:auto!important;bottom:auto!important;flex-direction:row!important}
-.es-zoom button{width:36px!important;height:36px!important}
-#toolHintPill,#kvlToolHintPill{top:auto!important;bottom:12px!important;max-width:94%}
-#selInspector,#kvlSelInspector{left:8px!important;right:8px!important;bottom:8px!important;transform:none!important;max-width:none!important;gap:8px!important;padding:8px 10px!important}
-.es-dock{display:block;position:absolute;top:8px;right:8px;z-index:25;width:140px;border-radius:14px;background:rgba(43,13,18,.95);border:1px solid #fc9e42;box-shadow:0 10px 26px rgba(0,0,0,.55);overflow:hidden;transition:width .3s cubic-bezier(.22,1,.36,1)}
-.es-dock.open{width:min(94vw,460px)}
-.es-dock>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 9px;min-height:28px;font:800 11px Inter,sans-serif;color:#ffd38b;background:#3b1218;white-space:nowrap}
-.es-dock svg{display:block;width:100%;height:auto;max-height:50vh;background:#2b0d12}
-}
-</style>
-<script>
-(()=>{const mq=matchMedia('(max-width:1023px)'),$=id=>document.getElementById(id);
-const relabel=()=>['navPn','navKvl'].forEach(id=>{const b=$(id);if(!b)return;b.dataset.full=b.dataset.full||b.textContent.trim();b.textContent=mq.matches?b.dataset.full.replace(/Practical\s*(\d+)\s*·\s*(\w+).*/,'$1 · $2'):b.dataset.full});
-relabel();mq.addEventListener('change',relabel);
-[['benchSvg','schematicSvg','btnZoomIn'],['kvlBenchSvg','kvlSchematicSvg','kvlZoomIn']].forEach(([b,s,z])=>{
-const bs=$(b),ss=$(s),zi=$(z);if(!bs||!ss)return;if(zi)zi.parentElement.classList.add('es-zoom');
-const host=bs.parentElement;if(getComputedStyle(host).position==='static')host.style.position='relative';
-const d=document.createElement('div');d.className='es-dock';d.innerHTML='<button type="button"><span>⚡ Circuit diagram</span><span>⤢</span></button><svg></svg>';host.appendChild(d);
-const out=d.querySelector('svg');let q=0;const copy=()=>{q=0;out.setAttribute('viewBox',ss.getAttribute('viewBox')||'0 0 365 226');out.innerHTML=ss.innerHTML};
-new MutationObserver(()=>{if(!q)q=requestAnimationFrame(copy)}).observe(ss,{childList:true,subtree:true,attributes:true,characterData:true});copy();
-d.firstElementChild.onclick=()=>d.classList.toggle('open')});
-const fit=()=>{if(!mq.matches)return;const pn=$('pnApp')&&!$('pnApp').classList.contains('hidden');const f=$(pn?'btnZoomFit':'kvlZoomFit');f&&f.click()};
-setTimeout(fit,600);addEventListener('orientationchange',()=>setTimeout(fit,400));['navPn','navKvl'].forEach(id=>{const b=$(id);b&&b.addEventListener('click',()=>setTimeout(fit,400))});
 })();
 </script>
 </body>
